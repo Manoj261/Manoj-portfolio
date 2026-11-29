@@ -611,3 +611,151 @@ main {
     z-index: 9000 !important;
   }
 }
+
+
+/* =========================================================
+   MOBILE FULL-SCREEN NAVIGATION
+   When the menu is open, expand the header to fill the screen.
+   ========================================================= */
+@media (max-width: 1000px) {
+  .site-header:has(.nav-links.open) {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100%;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    padding: 22px 6% 34px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+    grid-template-rows: auto minmax(0, 1fr) !important;
+    align-content: start;
+    align-items: center;
+    gap: 0 12px !important;
+    overflow-y: auto;
+    background: #D2B48C !important;
+    background-image: none !important;
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    pointer-events: auto !important;
+    z-index: 99999 !important;
+  }
+
+  .site-header:has(.nav-links.open) .role {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    max-width: 120px;
+    font-size: .76rem;
+    line-height: 1.25;
+  }
+
+  .site-header:has(.nav-links.open) .brand {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    font-size: clamp(1.05rem, 4.5vw, 1.4rem);
+    white-space: nowrap;
+  }
+
+  .site-header:has(.nav-links.open) .menu-toggle {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    z-index: 2;
+  }
+
+  .site-header:has(.nav-links.open) .nav-links {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    display: flex !important;
+    width: 100%;
+    min-height: 0;
+    padding: 36px 0 12px !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(18px, 4.5vh, 34px) !important;
+    background: #D2B48C !important;
+  }
+
+  .site-header:has(.nav-links.open) .nav-links a {
+    display: block;
+    font-size: clamp(1.25rem, 5vw, 1.8rem) !important;
+    line-height: 1.25;
+    text-align: center;
+    padding: 4px 12px;
+  }
+}
+
+/* Fallback for browsers without :has() support:
+   the opened navigation itself still occupies the available width. */
+@media (max-width: 1000px) {
+  .nav-links.open {
+    width: 100%;
+  }
+}
+
+
+/* MOBILE CONTACT ICONS: 3 columns × 2 rows */
+@media (max-width: 620px) {
+  .contact-icons,
+  .contact-links,
+  .social-links,
+  .contact-socials,
+  .contact-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(2, auto);
+    justify-items: center;
+    align-items: center;
+    column-gap: 28px;
+    row-gap: 34px;
+    width: min(100%, 420px);
+    margin-inline: auto;
+  }
+
+  .contact-icons > *,
+  .contact-links > *,
+  .social-links > *,
+  .contact-socials > *,
+  .contact-grid > * {
+    justify-self: center;
+    align-self: center;
+  }
+}
+
+
+/* FIXED MOBILE CONTACT LAYOUT — exact React class selectors */
+@media (max-width: 620px) {
+  .contact-section .contact-buttons {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(2, auto) !important;
+    justify-items: center !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-content: center !important;
+    width: min(100%, 360px) !important;
+    max-width: 360px !important;
+    margin: 24px auto 0 !important;
+    padding: 24px 0 !important;
+    gap: 28px 18px !important;
+  }
+
+  .contact-section .contact-buttons > .contact-button {
+    width: 64px !important;
+    height: 64px !important;
+    min-width: 64px !important;
+    flex: none !important;
+    margin: 0 !important;
+    justify-self: center !important;
+  }
+
+  .contact-section .contact-buttons .contact-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}

@@ -236,8 +236,7 @@ function App() {
             <h2>Comvex<span className="period">.</span></h2>
             <p className="comvex-lead">An application worth exploring.</p>
             <p>
-              Explore the published Comvex app on Google Play. Add a short, accurate summary of
-              your contribution, the features you worked on, and the technologies used.
+              Comvex is an Android application designed to simplify apartment and gated-community management through a centralized digital platform. It offers features such as visitor and gate management, QR-based entry passes, maintenance payments, invoice tracking, and amenity bookings. Residents can also access community announcements, events, a resident directory, and maintenance request tracking. The application helps residents, security teams, and administrators manage daily community operations more efficiently.
             </p>
             <a className="button button-light" href="https://play.google.com/store/apps/details?id=in.nivratech.comvex.app" target="_blank" rel="noreferrer">
               Explore on Google Play <ArrowUpRight size={17} />
