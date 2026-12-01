@@ -3,3 +3,4 @@ dist/
 .env
 .env.*
 !.env.example
+upstash_tokens.txt

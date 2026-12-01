@@ -153,6 +153,48 @@ function SectionHeading({ eyebrow, title }) {
   );
 }
 
+
+function VisitorStats() {
+  const [counts, setCounts] = useState({ total: null, today: null });
+
+  useEffect(() => {
+    let visitorId = localStorage.getItem("portfolio_visitor_id");
+    if (!visitorId) {
+      visitorId = window.crypto?.randomUUID
+        ? window.crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
+      localStorage.setItem("portfolio_visitor_id", visitorId);
+    }
+
+    fetch("/api/visitors", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ visitorId }),
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error("Visitor statistics unavailable");
+        return response.json();
+      })
+      .then((data) => {
+        setCounts({ total: data.total, today: data.today });
+      })
+      .catch((error) => {
+        console.error("Unable to load visitor statistics:", error);
+      });
+  }, []);
+
+  const formatCount = (value) =>
+    value === null ? "—" : new Intl.NumberFormat("en-IN").format(value);
+
+  return (
+    <p className="visitor-stats" aria-label="Website visitor statistics">
+      <span><strong>{formatCount(counts.total)}</strong> total visitors</span>
+      <span className="visitor-separator" aria-hidden="true">·</span>
+      <span><strong>{formatCount(counts.today)}</strong> today</span>
+    </p>
+  );
+}
+
 function App() {
   return (
     <>
@@ -294,6 +336,7 @@ function App() {
 
       <footer className="site-footer">
         <p>© {new Date().getFullYear()} Manoj Sriram · Aspiring DevOps Engineer</p>
+        <VisitorStats />
         <a href="#home">Back to top ↑</a>
       </footer>
     </>
